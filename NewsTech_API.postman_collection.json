@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "NewsTech API v1 (ECS303)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Versioned REST API collection for the ECS303 CodeIgniter 4 News App."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login (Issue Bearer Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"editor@newstech.local\",\n  \"password\": \"Editor@123\",\n  \"device\": \"postman\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/v1/auth/me"
+      }
+    },
+    {
+      "name": "Categories - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/categories"
+      }
+    },
+    {
+      "name": "Articles - List (Paginated & Filtered)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles?page=1&per_page=4&category=&search="
+      }
+    },
+    {
+      "name": "Articles - Show by Slug",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles/ai-tools-are-becoming-more-useful"
+      }
+    },
+    {
+      "name": "Articles - Create (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Edge Computing in 2026\",\n  \"category_id\": 1,\n  \"summary\": \"Bringing inference closer to sensors reduces latency.\",\n  \"body\": \"Edge nodes process telemetry locally before syncing summaries upstream.\",\n  \"status\": \"published\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles"
+      }
+    },
+    {
+      "name": "Articles - Update (Protected)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Edge Computing in 2026 (Updated)\",\n  \"status\": \"published\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles/1"
+      }
+    },
+    {
+      "name": "Articles - Delete (Protected)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/v1/articles/999"
+      }
+    },
+    {
+      "name": "Comments - List for Article",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles/ai-tools-are-becoming-more-useful/comments"
+      }
+    },
+    {
+      "name": "Comments - Post (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"body\": \"Tested via Postman Bearer token.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles/ai-tools-are-becoming-more-useful/comments"
+      }
+    },
+    {
+      "name": "Auth - Logout (Revoke Token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/v1/auth/logout"
+      }
+    }
+  ]
+}

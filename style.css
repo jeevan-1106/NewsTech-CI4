@@ -1,0 +1,65 @@
+/* Tech News theme: Bootstrap 5 base + these brand styles. No inline CSS in the views. */
+:root {
+    --nt-brand: #1d4ed8;      /* brand blue: links */
+    --nt-brand-dark: #1e3a8a;
+    --nt-text: #111827;
+    --nt-muted: #6b7280;
+    --nt-line: #d1d5db;
+    --nt-error: #b91c1c;
+    --nt-success: #15803d;
+    --gap: 20px;
+}
+
+/* Typography */
+body.nt-body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    color: var(--nt-text);
+    background: #fff;
+}
+h1, h2, h3, h4 { font-weight: bold; }
+a { color: var(--nt-brand); }
+a:hover { color: var(--nt-brand-dark); }
+hr { border-top: 1px solid var(--nt-line); opacity: 1; }
+
+.nt-page { max-width: 980px; padding-top: 1rem; padding-bottom: 2rem; }
+
+/* Header */
+.nt-title { font-size: 2.4rem; }
+.nt-title a { color: var(--nt-text); text-decoration: none; }
+.nt-bar { margin-bottom: .75rem; }
+.nt-search input { width: 14rem; display: inline-block; }
+
+/* Home: articles + category sidebar */
+.nt-layout { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 768px) {
+    .nt-layout { grid-template-columns: 3fr 1fr; }
+}
+
+/* Article cards */
+.article-card { padding: 1rem 0; border-bottom: 1px solid var(--nt-line); }
+.article-card h3 { font-size: 1.3rem; margin-top: .75rem; }
+.nt-category { font-style: italic; color: var(--nt-muted); margin-bottom: .5rem; }
+.nt-meta { color: var(--nt-muted); font-size: .95rem; }
+.nt-thumb { width: 250px; max-width: 100%; height: auto; }
+.nt-hero-img { width: 400px; max-width: 100%; height: auto; margin-bottom: 1rem; }
+
+/* Messages */
+.nt-flash { font-weight: bold; color: var(--nt-success); }
+.nt-error { font-weight: bold; color: var(--nt-error); }
+
+/* Forms */
+.nt-form { max-width: 520px; }
+.nt-form label { display: block; margin-top: .75rem; }
+.nt-form button { margin-top: 1rem; }
+
+/* Comments */
+.comment { margin: 1rem 0; }
+.comment-author { font-weight: bold; }
+
+/* Admin tables */
+.nt-table { width: auto; }
+.nt-inline { display: inline; }
+.nt-inline input[type=text] { width: 12rem; display: inline-block; }
+
+.nt-hidden { display: none; }
